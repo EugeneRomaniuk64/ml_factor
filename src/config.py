@@ -76,3 +76,16 @@ MLP_PARAMS_STAGE2 = {
 }
 
 DEVICE = torch.device('cuda')
+
+
+# Evaluation Parameters
+SIZE_UNIVERSES = {
+    'all': ['micro', 'small', 'large', 'mega'],
+    'ex-micro': ['small', 'large', 'mega'],
+    'large-cap': ['large', 'mega']
+}
+QUANTILE = 0.1             # long the top decile, short the bottom decile
+RETURN_WINSOR = 0.001      # clip realised returns at 0.1% / 99.9% per month
+NW_LAGS = 4
+BOOTSTRAP_DRAWS = 10000
+BOOTSTRAP_BLOCK = 6        # months

@@ -45,6 +45,8 @@ def get_data(countries, features):
             AND g.excntry IN ({country_str})
     """
     
+    os.makedirs('data/raw/countries', exist_ok=True)
+    
     wrds_db = wrds.Connection(verbose=True)
     
     for country in countries:
@@ -66,9 +68,6 @@ def get_data(countries, features):
         ignore_index=True
     ).sort_values(['excntry', 'gvkey', 'eom'])
 
-    if not os.path.exists('data/raw'):
-        os.mkdirs('data/raw')
-    
     panel.to_parquet('data/raw/eu_data.parquet', index=False)
     print(f"Full panel: {panel.shape[0]:,} rows, {panel.shape[1]} columns")
     
@@ -107,8 +106,7 @@ def preprocess(df, char_cols):
         lambda x: x.clip(x.quantile(0.01), x.quantile(0.99))
     )
     
-    if not os.path.exists('data/processed'):
-        os.mkdirs('data/processed')
+    os.makedirs('data/processed', exist_ok=True)
     
     df.to_parquet('data/processed/clean_data.parquet')
     
